@@ -6,7 +6,7 @@ return PlaceObj('ModDef', {
 	'id', "fVWNqmS",
 	'author', "KeldorKatarn",
 	'version_major', 1,
-	'version', 5,
+	'version', 6,
 	'lua_revision', 233360,
 	'saved_with_revision', 366685,
 	'code', {
@@ -21,7 +21,7 @@ return PlaceObj('ModDef', {
 	'default_options', {
 		fbg_fog_height_multiplier = "1",
 	},
-	'saved', 1775786747,
+	'saved', 1775786868,
 	'code_hash', -4441286347230650147,
 	'screenshot1', "Mod/fVWNqmS/Images/screenshot1.jpg",
 	'screenshot2', "Mod/fVWNqmS/Images/screenshot2.jpg",
