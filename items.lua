@@ -30,4 +30,8 @@ return {
 			"20",
 		},
 	}),
+	PlaceObj('ModItemLocTable', {
+		'language', "English",
+		'filename', "Languages/en.csv",
+	}),
 }
