@@ -1,56 +1,37 @@
-local fbg_fog_height_falloff = 2500
+﻿if rawget(_G, "fbg_OriginalFogHeightFalloff") == nil then
+	fbg_OriginalFogHeightFalloff = {}
+end
 
-function OnMsg.LoadGame()
-	for view in pairs(CurrentLightmodel) do
-		view.fog_height_falloff = fbg_fog_height_falloff
+local function ApplyFogMultiplier()
+	local multiplier = CurrentModOptions and CurrentModOptions:GetProperty("fbg_fog_height_multiplier") or "1"
+	multiplier = tonumber(multiplier) or 1
+	
+	for id, preset in pairs(LightmodelPresets) do
+		if not fbg_OriginalFogHeightFalloff[id] then
+			fbg_OriginalFogHeightFalloff[id] = preset.fog_height_falloff
+		end
+		preset.fog_height_falloff = fbg_OriginalFogHeightFalloff[id] * multiplier
 	end
-
-    SetSceneParam(1, "FogHeightFalloff", fbg_fog_height_falloff, 0, 0)
-end
-
-function OnMsg.LoadSessionData()
-	for view in pairs(CurrentLightmodel) do
-		view.fog_height_falloff = fbg_fog_height_falloff
+	
+	if CurrentLightmodel then
+		for view, lm in pairs(CurrentLightmodel) do
+			if lm then
+				SetSceneParam(view, "FogHeightFalloff", lm.fog_height_falloff, 0, 0)
+			end
+		end
 	end
-
-    SetSceneParam(1, "FogHeightFalloff", fbg_fog_height_falloff, 0, 0)
-end
-
--- Clear the cache when loading a new map to prevent jumping to old coordinates
-function OnMsg.NewMapLoaded()
-	for view in pairs(CurrentLightmodel) do
-		view.fog_height_falloff = fbg_fog_height_falloff
-	end
-
-    SetSceneParam(1, "FogHeightFalloff", fbg_fog_height_falloff, 0, 0)
-end
-
-function OnMsg.InitSessionCampaignObjects()
-	for view in pairs(CurrentLightmodel) do
-		view.fog_height_falloff = fbg_fog_height_falloff
-	end
-
-    SetSceneParam(1, "FogHeightFalloff", fbg_fog_height_falloff, 0, 0)
-end
-
-function OnMsg.ApplyModOptions(id)
-    if id ~= CurrentModId then return end
-
-    fbg_fog_height_falloff = CurrentModOptions and CurrentModOptions['fbg_fog_height_falloff'] or 2500
-
-    SetSceneParam(1, "FogHeightFalloff", fbg_fog_height_falloff, 0, 0)
-end
-
-function OnMsg.BinAssetsLoaded()
-
-    fbg_fog_height_falloff = CurrentModOptions and CurrentModOptions['fbg_fog_height_falloff'] or 2500
-
-    SetSceneParam(1, "FogHeightFalloff", fbg_fog_height_falloff, 0, 0)
 end
 
 function OnMsg.DataLoaded()
+	ApplyFogMultiplier()
+end
 
-    fbg_fog_height_falloff = CurrentModOptions and CurrentModOptions['fbg_fog_height_falloff'] or 2500
+function OnMsg.ApplyModOptions(id)
+	if id ~= CurrentModId then return end
+	ApplyFogMultiplier()
+end
 
-    SetSceneParam(1, "FogHeightFalloff", fbg_fog_height_falloff, 0, 0)
+-- Fallback for scenarios where presets might be reloaded
+function OnMsg.BinAssetsLoaded()
+	ApplyFogMultiplier()
 end
