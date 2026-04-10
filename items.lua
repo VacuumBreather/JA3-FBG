@@ -5,7 +5,7 @@ return {
 	PlaceObj('ModItemOptionChoice', {
 		'name', "fbg_fog_height_multiplier",
 		'DisplayName', "Fog Height Falloff Multiplier",
-		'Help', "Multiplier for the lightmodel's fog height falloff (1 to 5).",
+		'Help', "Multiplier for the lightmodel's fog height falloff (1 to 20).",
 		'DefaultValue', "1",
 		'ChoiceList', {
 			"1",
